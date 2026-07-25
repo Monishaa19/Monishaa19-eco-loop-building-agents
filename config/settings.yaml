@@ -1,0 +1,82 @@
+# =============================================================================
+# Eco-Loop Building Agents - Central Configuration
+# =============================================================================
+# Every subsystem reads from this file. Tune targets/tariffs here without
+# touching code. All values use SI units unless noted.
+
+building:
+  name: "Eco-Loop Demo Office"
+  floor_area_m2: 400.0          # single thermal zone footprint
+  # Lumped 2R2C thermal-network parameters (derived from a medium-weight
+  # office envelope; see docs/ARCHITECTURE.md for the derivation).
+  # NOTE: exponents use the +/- sign so PyYAML parses them as floats.
+  c_air_j_per_k: 9.2e+6         # air + light furnishings capacitance
+  c_mass_j_per_k: 1.65e+8       # heavy thermal mass (concrete slab/walls)
+  r_envelope_k_per_w: 0.0071    # air <-> outdoor (envelope + infiltration)
+  r_mass_k_per_w: 0.0009        # air <-> thermal mass
+  hvac_capacity_kw: 45.0        # max heating/cooling delivered to the zone
+  cop_heating: 3.2              # heat-pump seasonal COP (heating)
+  cop_cooling: 3.6              # seasonal COP (cooling)
+  internal_gain_per_person_w: 120.0
+  lighting_equipment_w_per_m2: 12.0
+
+simulation:
+  engine: "auto"               # auto | energyplus | physics
+  timestep_minutes: 15         # sub-step for the physics integrator
+  control_interval_minutes: 30 # how often the agent re-decides setpoints
+  days: 7                      # simulation horizon
+  start_weekday: 0             # 0 = Monday
+  location:
+    latitude: 40.0
+    climate: "temperate"       # drives the synthetic weather generator
+    summer: false              # false = shoulder/heating-biased week
+
+# Comfort + operational targets the agent must respect while saving energy.
+targets:
+  pmv_comfort_band: [-0.5, 0.5]        # ISO 7730 Category B (occupied hours)
+  occupied_temp_band_c: [21.0, 24.0]   # acceptable air-temp band when occupied
+  unoccupied_temp_band_c: [15.0, 29.0] # allowable setback band
+  peak_demand_kw: 40.0                 # site peak-demand ceiling
+  co2_ceiling_ppm: 1000.0              # indoor air quality guard
+
+# HVAC comfort assumptions used for the Fanger PMV model.
+comfort:
+  met_rate: 1.1                # metabolic rate (seated office work)
+  clo_occupied: 0.7           # clothing insulation (occupied)
+  air_velocity_m_s: 0.12
+  relative_humidity_pct: 45.0
+
+# Time-of-use electricity tariff (USD/kWh) by hour-of-day.
+tariff:
+  currency: "USD"
+  off_peak_usd_per_kwh: 0.11
+  mid_peak_usd_per_kwh: 0.19
+  on_peak_usd_per_kwh: 0.34
+  on_peak_hours: [16, 17, 18, 19, 20]   # 4pm-9pm
+  mid_peak_hours: [7, 8, 9, 10, 14, 15, 21]
+
+# Marginal grid carbon intensity (gCO2/kWh) - synthetic diurnal curve that
+# peaks in the evening when fossil peakers ramp up.
+carbon:
+  base_gco2_per_kwh: 210.0
+  evening_peak_gco2_per_kwh: 520.0
+  midday_solar_trough_gco2_per_kwh: 120.0
+
+# Cognitive engine (open-source LLM served locally).
+llm:
+  enabled: true                # if false or unreachable -> heuristic policy
+  provider: "ollama"           # ollama (self-hosted OSS LLM)
+  base_url: "http://localhost:11434"
+  model: "llama3.1"            # llama3.1 | mistral | qwen2.5 ...
+  temperature: 0.1
+  timeout_seconds: 25          # prompt-latency guard; fall back on timeout
+  max_retries: 1
+
+mcp:
+  enabled: true                # expose tools via MCP; falls back in-process
+  server_name: "eco-loop-tools"
+
+output:
+  results_dir: "results"
+  runtime_idf_dir: "models/runtime"
+  baseline_idf: "models/baseline.idf"

@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "engine": "physics",
+    "brain": "expert heuristic policy (LLM offline)",
+    "days": 7,
+    "control_interval_min": 30,
+    "llm_calls": 336,
+    "llm_successes": 0
+  },
+  "baseline_kpis": {
+    "total_kwh": 734.5,
+    "hvac_kwh": 345.7,
+    "total_cost_usd": 146.02,
+    "total_carbon_kg": 155.4,
+    "peak_demand_kw": 11.09,
+    "occupied_intervals": 133,
+    "comfort_compliance_pct": 97.7,
+    "mean_occupied_pmv": -0.158,
+    "mean_occupied_ppd": 5.93,
+    "min_occupied_temp_c": 21.76,
+    "max_occupied_temp_c": 24.0,
+    "llm_action_share_pct": 0.0,
+    "mean_decision_latency_ms": 0.0
+  },
+  "ai_kpis": {
+    "total_kwh": 676.9,
+    "hvac_kwh": 306.5,
+    "total_cost_usd": 132.53,
+    "total_carbon_kg": 138.5,
+    "peak_demand_kw": 11.1,
+    "occupied_intervals": 133,
+    "comfort_compliance_pct": 97.7,
+    "mean_occupied_pmv": -0.152,
+    "mean_occupied_ppd": 5.92,
+    "min_occupied_temp_c": 22.54,
+    "max_occupied_temp_c": 25.0,
+    "llm_action_share_pct": 0.0,
+    "mean_decision_latency_ms": 0.0
+  },
+  "comparison": {
+    "energy_savings_pct": 7.8,
+    "hvac_savings_pct": 11.3,
+    "cost_savings_pct": 9.2,
+    "carbon_savings_pct": 10.9,
+    "peak_demand_reduction_pct": -0.1,
+    "kwh_saved": 57.6,
+    "hvac_kwh_saved": 39.2,
+    "cost_saved_usd": 13.49,
+    "carbon_saved_kg": 16.9,
+    "comfort_delta_pct_points": 0.0
+  }
+}

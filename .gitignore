@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.Python
+
+# EnergyPlus run artifacts
+*.eso
+*.mtr
+*.mtd
+*.rdd
+*.mdd
+*.audit
+*.bnd
+*.dbg
+*.eio
+*.end
+*.err
+*.shd
+*.sql
+eplusout.*
+eplustbl.*
+*.expidf
+sqlite.err
+
+# Project outputs: kept in the repo as deliverables (dashboard + AI-modified
+# IDFs). Delete these lines' comments to ignore them if you prefer clean diffs.
+# results/*.png
+# results/*.html
+# results/*.csv
+# results/*.json
+# models/runtime/*.idf
+
+# EnergyPlus per-run working directory
+results/eplus_run/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

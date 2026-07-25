@@ -1,0 +1,19 @@
+# --- Core (required) ---
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+requests>=2.31
+PyYAML>=6.0
+
+# --- Optional: EnergyPlus IDF manipulation ---
+# eppy is used to read/modify the baseline .idf at runtime when EnergyPlus is
+# installed. The PoC runs fine without it (physics fallback engine).
+eppy>=0.5.63 ; python_version >= "3.8"
+
+# --- Optional: Model Context Protocol (MCP) server ---
+# Exposes the agent tools over MCP. If not installed, an in-process tool
+# registry with the identical interface is used instead.
+mcp>=1.2.0 ; python_version >= "3.10"
+
+# --- Optional: interactive dashboard ---
+plotly>=5.18

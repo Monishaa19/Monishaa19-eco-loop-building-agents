@@ -1,0 +1,275 @@
+! ===================================================================
+! AI-MODIFIED MODEL - generated at runtime by the Eco-Loop agent
+! Simulated day: 1
+! Thermostat schedules below were computed by the closed-loop policy
+! ===================================================================
+!-Generator Eco-Loop Building Agents
+!-Baseline single-zone conditioned office model (Deliverable #2, base model).
+!-Targets EnergyPlus 23.x. Pair with any .epw dropped in this folder to run the
+!-real EnergyPlus engine; otherwise the physics engine reproduces this model.
+!-The HeatingSetpointSched / CoolingSetpointSched objects below are the exact
+!-schedules the runtime agent rewrites into models/runtime/*.idf.
+
+Version,23.2;
+
+SimulationControl,
+  No,                      !- Do Zone Sizing Calculation
+  No,                      !- Do System Sizing Calculation
+  No,                      !- Do Plant Sizing Calculation
+  No,                      !- Run Simulation for Sizing Periods
+  Yes,                     !- Run Simulation for Weather File Run Periods
+  No,                      !- Do HVAC Sizing Simulation for Sizing Periods
+  1;                       !- Maximum Number of HVAC Sizing Simulation Passes
+
+Building,
+  Eco-Loop Demo Office,    !- Name
+  0.0,                     !- North Axis {deg}
+  City,                    !- Terrain
+  0.04,                    !- Loads Convergence Tolerance Value {W}
+  0.4,                     !- Temperature Convergence Tolerance Value {deltaC}
+  FullExterior,            !- Solar Distribution
+  25,                      !- Maximum Number of Warmup Days
+  6;                       !- Minimum Number of Warmup Days
+
+Timestep,4;
+
+GlobalGeometryRules,
+  UpperLeftCorner,         !- Starting Vertex Position
+  Counterclockwise,        !- Vertex Entry Direction
+  Relative;                !- Coordinate System
+
+Site:Location,
+  Demo Location,           !- Name
+  40.0,                    !- Latitude {deg}
+  -105.0,                  !- Longitude {deg}
+  -7.0,                    !- Time Zone {hr}
+  1600.0;                  !- Elevation {m}
+
+RunPeriod,
+  Demo Week,               !- Name
+  1, 1,                    !- Begin Month, Begin Day of Month
+  1, 7,                    !- End Month, End Day of Month
+  Monday,                  !- Day of Week for Start Day
+  Yes, No, No, Yes, Yes;   !- Holidays, DST, WeekendHoliday, WeatherFileRain, WeatherFileSnow
+
+! ---------------------------------------------------------------------------
+! Schedule type limits
+! ---------------------------------------------------------------------------
+ScheduleTypeLimits, Temperature, -60, 200, CONTINUOUS, Temperature;
+ScheduleTypeLimits, Fraction, 0.0, 1.0, CONTINUOUS, Dimensionless;
+ScheduleTypeLimits, Any Number;
+ScheduleTypeLimits, Activity Level, 0, 1000, CONTINUOUS, ActivityLevel;
+ScheduleTypeLimits, Control Type, 0, 4, DISCRETE, ControlMode;
+
+! ---------------------------------------------------------------------------
+! Thermostat setpoint schedules (REWRITTEN AT RUNTIME BY THE AGENT)
+! ---------------------------------------------------------------------------
+Schedule:Compact,
+  HeatingSetpointSched,                     !- Name
+  Temperature,                !- Schedule Type Limits Name
+  Through: 12/31,             !- Field 1
+  For: AllDays,               !- Field 2
+  Until: 01:00, 18.0,
+  Until: 02:00, 18.0,
+  Until: 03:00, 18.0,
+  Until: 04:00, 18.0,
+  Until: 05:00, 18.0,
+  Until: 06:00, 18.0,
+  Until: 07:00, 22.5,
+  Until: 08:00, 21.0,
+  Until: 09:00, 21.0,
+  Until: 10:00, 21.0,
+  Until: 11:00, 21.0,
+  Until: 12:00, 21.0,
+  Until: 13:00, 21.0,
+  Until: 14:00, 21.0,
+  Until: 15:00, 21.0,
+  Until: 16:00, 21.0,
+  Until: 17:00, 20.5,
+  Until: 18:00, 20.5,
+  Until: 19:00, 20.5,
+  Until: 20:00, 18.0,
+  Until: 21:00, 18.0,
+  Until: 22:00, 18.0,
+  Until: 23:00, 18.0,
+  Until: 24:00, 18.0;          !- night
+
+Schedule:Compact,
+  CoolingSetpointSched,                     !- Name
+  Temperature,                !- Schedule Type Limits Name
+  Through: 12/31,             !- Field 1
+  For: AllDays,               !- Field 2
+  Until: 01:00, 27.0,
+  Until: 02:00, 27.0,
+  Until: 03:00, 27.0,
+  Until: 04:00, 27.0,
+  Until: 05:00, 27.0,
+  Until: 06:00, 27.0,
+  Until: 07:00, 25.0,
+  Until: 08:00, 24.0,
+  Until: 09:00, 24.0,
+  Until: 10:00, 24.0,
+  Until: 11:00, 24.0,
+  Until: 12:00, 24.0,
+  Until: 13:00, 24.0,
+  Until: 14:00, 24.0,
+  Until: 15:00, 24.0,
+  Until: 16:00, 24.0,
+  Until: 17:00, 24.0,
+  Until: 18:00, 24.0,
+  Until: 19:00, 24.0,
+  Until: 20:00, 27.0,
+  Until: 21:00, 27.0,
+  Until: 22:00, 27.0,
+  Until: 23:00, 27.0,
+  Until: 24:00, 27.0;          !- night
+
+Schedule:Compact,
+  ThermostatControlTypeSched,  !- Name
+  Control Type,                !- Schedule Type Limits Name
+  Through: 12/31, For: AllDays, Until: 24:00, 4;   !- 4 = DualSetpoint
+
+Schedule:Compact,
+  OccupancySched,              !- Name
+  Fraction,
+  Through: 12/31,
+  For: Weekdays,
+  Until: 07:00, 0.0, Until: 09:00, 0.5, Until: 12:00, 1.0,
+  Until: 13:00, 0.5, Until: 17:00, 1.0, Until: 19:00, 0.3, Until: 24:00, 0.0,
+  For: AllOtherDays,
+  Until: 24:00, 0.0;
+
+Schedule:Compact,
+  ActivitySched, Activity Level, Through: 12/31, For: AllDays, Until: 24:00, 120;
+
+Schedule:Compact,
+  LightingSched, Fraction, Through: 12/31,
+  For: Weekdays, Until: 07:00, 0.05, Until: 19:00, 1.0, Until: 24:00, 0.05,
+  For: AllOtherDays, Until: 24:00, 0.05;
+
+Schedule:Compact,
+  AlwaysOn, Fraction, Through: 12/31, For: AllDays, Until: 24:00, 1.0;
+
+! ---------------------------------------------------------------------------
+! Materials + constructions (simplified single-layer envelope)
+! ---------------------------------------------------------------------------
+Material,
+  ConcreteMass, MediumRough, 0.20, 1.4, 2200, 900, 0.9, 0.7, 0.7;
+Material,
+  WallInsulation, MediumRough, 0.10, 0.04, 40, 1200, 0.9, 0.7, 0.7;
+Material:NoMass,
+  RoofMat, MediumRough, 2.0, 0.9, 0.7, 0.7;
+WindowMaterial:SimpleGlazingSystem,
+  SimpleGlass, 1.8, 0.4, 0.6;
+
+Construction, ExtWall, WallInsulation, ConcreteMass;
+Construction, FloorSlab, ConcreteMass;
+Construction, RoofCon, RoofMat;
+Construction, WindowCon, SimpleGlass;
+
+! ---------------------------------------------------------------------------
+! Zone geometry: 20 m x 20 m x 3 m = 400 m2 single zone
+! ---------------------------------------------------------------------------
+Zone, Zone One, 0, 0, 0, 0, 1, 1, autocalculate, autocalculate;
+
+BuildingSurface:Detailed,
+  Floor, Floor, FloorSlab, Zone One, Ground, , NoSun, NoWind, 0, 4,
+  0,20,0,  0,0,0,  20,0,0,  20,20,0;
+
+BuildingSurface:Detailed,
+  Roof, Roof, RoofCon, Zone One, Outdoors, , SunExposed, WindExposed, 0, 4,
+  0,0,3,  0,20,3,  20,20,3,  20,0,3;
+
+BuildingSurface:Detailed,
+  WallSouth, Wall, ExtWall, Zone One, Outdoors, , SunExposed, WindExposed, 0, 4,
+  0,0,3,  0,0,0,  20,0,0,  20,0,3;
+
+BuildingSurface:Detailed,
+  WallEast, Wall, ExtWall, Zone One, Outdoors, , SunExposed, WindExposed, 0, 4,
+  20,0,3,  20,0,0,  20,20,0,  20,20,3;
+
+BuildingSurface:Detailed,
+  WallNorth, Wall, ExtWall, Zone One, Outdoors, , SunExposed, WindExposed, 0, 4,
+  20,20,3,  20,20,0,  0,20,0,  0,20,3;
+
+BuildingSurface:Detailed,
+  WallWest, Wall, ExtWall, Zone One, Outdoors, , SunExposed, WindExposed, 0, 4,
+  0,20,3,  0,20,0,  0,0,0,  0,0,3;
+
+FenestrationSurface:Detailed,
+  SouthWindow, Window, WindowCon, WallSouth, , 0.5, , , 4,
+  2,0,2.5,  2,0,0.5,  18,0,0.5,  18,0,2.5;
+
+! ---------------------------------------------------------------------------
+! Internal gains
+! ---------------------------------------------------------------------------
+People,
+  Zone One People, Zone One, OccupancySched, People, 33, , , 0.3,
+  , ActivitySched;
+
+Lights,
+  Zone One Lights, Zone One, LightingSched, Watts/Area, , 6.0, ,
+  0.0, 0.7, 0.2, , GeneralLights;
+
+ElectricEquipment,
+  Zone One Equip, Zone One, LightingSched, Watts/Area, , 6.0, ,
+  0.0, 0.5, 0.0;
+
+! ---------------------------------------------------------------------------
+! Ideal-loads HVAC + thermostat (setpoints driven by the schedules above /
+! by the runtime API actuators during closed-loop operation)
+! ---------------------------------------------------------------------------
+ZoneControl:Thermostat,
+  Zone One Thermostat, Zone One, ThermostatControlTypeSched,
+  ThermostatSetpoint:DualSetpoint, Zone One Dual SP;
+
+ThermostatSetpoint:DualSetpoint,
+  Zone One Dual SP, HeatingSetpointSched, CoolingSetpointSched;
+
+ZoneHVAC:IdealLoadsAirSystem,
+  Zone One Ideal Loads,        !- Name
+  ,                            !- Availability Schedule (blank = always on)
+  Zone One Inlet Node,         !- Zone Supply Air Node Name
+  ,                            !- Zone Exhaust Air Node Name
+  ,                            !- System Inlet Air Node Name
+  50,                          !- Maximum Heating Supply Air Temperature {C}
+  13,                          !- Minimum Cooling Supply Air Temperature {C}
+  0.0156,                      !- Maximum Heating Supply Air Humidity Ratio
+  0.0077,                      !- Minimum Cooling Supply Air Humidity Ratio
+  NoLimit, , ,                 !- Heating Limit / max air flow / max sensible
+  NoLimit, ,                   !- Cooling Limit / max cooling air flow
+  ,                            !- Maximum Cooling Sensible Heat Ratio
+  ConstantSupplyHumidityRatio, !- Dehumidification Control Type
+  ,                            !- Cooling Sensible Heat Ratio
+  ConstantSupplyHumidityRatio, !- Humidification Control Type
+  ,                            !- Design Specification Outdoor Air Object Name
+  ,                            !- Outdoor Air Inlet Node Name
+  ,                            !- Demand Controlled Ventilation Type
+  ,                            !- Outdoor Air Economizer Type
+  ,                            !- Heat Recovery Type
+  0.7, 0.65;                   !- Sensible / Latent Heat Recovery Effectiveness
+
+ZoneHVAC:EquipmentConnections,
+  Zone One,                    !- Zone Name
+  Zone One Equipment,          !- Zone Conditioning Equipment List Name
+  Zone One Inlet Node,         !- Zone Air Inlet Node or NodeList Name
+  ,                            !- Zone Air Exhaust Node or NodeList Name
+  Zone One Air Node,           !- Zone Air Node Name
+  Zone One Return Node;        !- Zone Return Air Node or NodeList Name
+
+ZoneHVAC:EquipmentList,
+  Zone One Equipment, SequentialLoad,
+  ZoneHVAC:IdealLoadsAirSystem, Zone One Ideal Loads, 1, 1;
+
+! ---------------------------------------------------------------------------
+! Outputs streamed to the closed-loop agent
+! ---------------------------------------------------------------------------
+Output:Variable, *, Zone Mean Air Temperature, Timestep;
+Output:Variable, *, Zone Air Relative Humidity, Timestep;
+Output:Variable, *, Zone Thermal Comfort Fanger Model PMV, Timestep;
+Output:Variable, *, Site Outdoor Air Drybulb Temperature, Timestep;
+Output:Meter, Electricity:Facility, Timestep;
+Output:Meter, Electricity:Facility, Hourly;
+
+OutputControl:Table:Style, CommaAndHTML;
+Output:Table:SummaryReports, AllSummary;
