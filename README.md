@@ -1,4 +1,4 @@
-# Eco-Loop Building Agents 🏢🤖
+# Eco-Loop Building Agents 
 
 **An autonomous, closed-loop "Physical AI" controller for smart buildings.**
 It pairs a high-fidelity building energy simulation (**EnergyPlus**, with a
@@ -11,7 +11,7 @@ and carbon savings while protecting occupant comfort.
 
 ---
 
-## ✨ What it does
+## What it does
 
 ```
  EnergyPlus / Physics ──▶ sensors (temp, PMV, CO₂, kWh, grid) ──▶ LLM + tools
@@ -34,7 +34,7 @@ and carbon savings while protecting occupant comfort.
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 cd eco-loop-building-agents
@@ -81,7 +81,7 @@ python -m src.mcp.server     # serves the agent tools over MCP (stdio)
 
 ---
 
-## 🎛️ CLI options
+## CLI options
 
 ```bash
 python -m src.main --days 3            # shorter horizon
@@ -96,7 +96,7 @@ tariff, carbon curve, building parameters, and LLM settings.
 
 ---
 
-## 📦 Outputs (written to `results/`)
+## Outputs (written to `results/`)
 
 | File | Description |
 |------|-------------|
@@ -108,7 +108,7 @@ tariff, carbon curve, building parameters, and LLM settings.
 
 ---
 
-## 🗂️ Project structure
+## Project structure
 
 ```
 eco-loop-building-agents/
@@ -132,7 +132,7 @@ eco-loop-building-agents/
 
 ---
 
-## ✅ Deliverables mapping
+## Deliverables mapping
 
 | Hackathon deliverable | Where |
 |-----------------------|-------|
@@ -144,7 +144,7 @@ eco-loop-building-agents/
 
 ---
 
-## 🧠 How the AI saves energy (without hurting comfort)
+## How the AI saves energy (without hurting comfort)
 
 The baseline is a rigid BMS: a fixed 21/24 °C setpoint 24/7 with lights on all
 business hours. The agent instead applies **Energy Conservation Measures**:
